@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Bot - {{ disease }} - {{ title }}</title>
+</head>
+<body>
+    <h1>{{ disease }} - {{ title }}</h1>
+    {% if content %}
+        {% if content|length > 1 %}
+            <ul>
+                {% for item in content %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>{{ content[0] }}</p>
+        {% endif %}
+    {% else %}
+        <p>No information available for this category.</p>
+    {% endif %}
+    <br>
+    <a href="/disease/{{ disease }}">Go Back to Options</a>
+</body>
+</html>

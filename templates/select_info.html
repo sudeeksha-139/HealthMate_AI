@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Bot - Choose Information</title>
+</head>
+<body>
+    <h1>What would you like to know about {{ disease }}?</h1>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+    <form method="POST">
+        <input type="radio" id="info" name="info_choice" value="info" required>
+        <label for="info">Information</label><br>
+      
+        <input type="radio" id="symptoms" name="info_choice" value="symptoms">
+        <label for="symptoms">Symptoms</label><br>
+   
+
+        <input type="radio" id="see_doctor" name="info_choice" value="see_doctor">
+        <label for="see_doctor">When to See a Doctor</label><br><br>
+   
+        <input type="submit" value="Show Details">
+    </form>
+    <br>
+    <a href="/">Go Back</a>
+</body>
+</html>
