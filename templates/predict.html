@@ -1,0 +1,400 @@
+{% extends "base.html" %}
+
+{% block body %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+    .dropdown {
+        position: relative;
+        display: inline-block;
+        width: 300px;
+    }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f9f9f9;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1;
+    }
+    .dropdown-content div {
+        padding: 12px 16px;
+        cursor: pointer;
+    }
+    .dropdown-content div:hover {
+        background-color: #f1f1f1;
+    }
+    .show {
+        display: block;
+    }
+    .delete-btn {
+        color: red;
+        margin-left: 10px;
+        cursor: pointer;
+    }
+    #selectedSymptomsList {
+        margin-top: 20px;
+        list-style-type: none;
+        padding: 0;
+    }
+    #selectedSymptomsList li {
+        margin: 5px 0;
+    }
+    #response {
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="cs_sidenav">
+      <div class="cs_sidenav_overlay"></div>
+      <div class="cs_sidenav_in">
+        <button class="cs_close" type="button"><img src="../static/assets/img/icons/close.svg" alt="Close"></button>
+        <div class="cs_logo_box">
+          <img src="../static/assets/img/logo.svg" alt="Logo">
+          <div class="cs_height_15"></div>
+          <h3 class="cs_fs_24 cs_semibold mb-0">Your Partner in Health and Wellness</h3>
+        </div>
+        <div class="cs_height_35"></div>
+        <hr>
+        <div class="cs_height_70 cs_height_lg_50"></div>
+        <div class="cs_iconbox cs_style_11 cs_radius_25">
+          <div class="cs_iconbox_icon">
+            <img src="../static/assets/img/contact/icon_1.svg" alt="Icon">
+          </div>
+          <div class="cs_iconbox_right">
+            <h3 class="cs_iconbox_title cs_fs_24 mb-0">Phone</h3>
+            <p class="cs_iconbox_subtitle mb-0 cs_heading_color">123-456-7890</p>
+          </div>
+        </div>
+        <div class="cs_height_30"></div>
+        <div class="cs_iconbox cs_style_11 cs_radius_25">
+          <div class="cs_iconbox_icon">
+            <img src="../static/assets/img/contact/icon_2.svg" alt="Icon">
+          </div>
+          <div class="cs_iconbox_right">
+            <h3 class="cs_iconbox_title cs_fs_24 mb-0">Email</h3>
+            <p class="cs_iconbox_subtitle mb-0 cs_heading_color"><a href="../cdn-cgi/l/email-protection.html" class="__cf_email__" data-cfemail="85ede0e9e9eae6e4e9e9e6e0ebf1e0f7c5e2e8e4ece9abe6eae8">[email&#160;protected]</a></p>
+          </div>
+        </div>
+        <div class="cs_height_30"></div>
+        <div class="cs_iconbox cs_style_11 cs_radius_25">
+          <div class="cs_iconbox_icon">
+            <img src="../static/assets/img/contact/icon_3.svg" alt="Icon">
+          </div>
+          <div class="cs_iconbox_right">
+            <h3 class="cs_iconbox_title cs_fs_24 mb-0">Location</h3>
+            <p class="cs_iconbox_subtitle mb-0 cs_heading_color">123 Anywhere St., Any City, 12345</p>
+          </div>
+        </div>
+        <div class="cs_height_60"></div>
+        <div class="cs_newsletter cs_style1">
+          <h2 class="cs_newsletter_title">Be Our Subscribers</h2>
+          <div class="cs_newsletter_subTitle">To get the latest news about health from our experts</div>
+          <form action="#" class="cs_newsletter_form">
+            <input type="email" class="cs_newsletter_input" placeholder="example@email.com">
+            <button class="cs_btn cs_style_1">
+              <span>Submit</span>
+              <i>
+                <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+                <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+              </i>
+            </button>
+          </form>
+        </div>
+        <div class="cs_height_70 cs_height_lg_50"></div>
+        <hr>
+        <div class="cs_height_70 cs_height_lg_50"></div>
+        <div class="cs_social_links_wrap">
+          <h2>Follow Us</h2>
+          <div class="cs_social_links">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs_header_search">
+      <div class="cs_header_search_in">
+        <div class="container">
+          <div class="cs_header_search_box">
+            <form action="#" class="cs_search_form">
+              <input type="text" placeholder="Search Doctors">
+              <button class="cs_search_btn">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8.07914 0C3.62682 0 0 3.62558 0 8.07641C0 12.5272 3.62682 16.1599 8.07914 16.1599C9.98086 16.1599 11.7299 15.4936 13.1122 14.3875L16.4775 17.7498C16.6473 17.9126 16.8741 18.0024 17.1094 18C17.3446 17.9975 17.5695 17.9032 17.736 17.737C17.9025 17.5708 17.9972 17.3461 17.9999 17.111C18.0027 16.8758 17.9132 16.6489 17.7506 16.4789L14.3853 13.1148C15.4928 11.7308 16.16 9.97968 16.16 8.07641C16.16 3.62558 12.5315 0 8.07914 0ZM8.07914 1.79517C11.561 1.79517 14.3625 4.59577 14.3625 8.07641C14.3625 11.557 11.561 14.3647 8.07914 14.3647C4.59732 14.3647 1.79575 11.557 1.79575 8.07641C1.79575 4.59577 4.59732 1.79517 8.07914 1.79517Z" fill="currentColor"></path>
+                </svg>                
+              </button>
+            </form>
+            <button class="cs_close" type="button"><img src="../static/assets/img/icons/close.svg" alt="Close"></button>
+          </div>
+        </div>
+      </div>
+      <div class="cs_sidenav_overlay"></div>
+    </div>
+    <!-- End Header Section -->
+    <!-- Start Banner  -->
+    <section class="cs_banner cs_style_3 cs_bg_filed" data-src="../static/assets/img/appointments/banner_bg.svg">
+      <div class="cs_banner_img">
+        <img src="../static/assets/img/appointments/banner_img.png" alt="Banner Image">
+      </div>
+      <div class="container">
+        <div class="cs_banner_text">
+          <h2 class="cs_banner_title cs_fs_72">Don’t Let Your Health Take a Backseat!</h2>
+          <p class="cs_banner_subtitle cs_fs_20 mb-0 cs_heading_color">Fill out the appointment form below to schedule a consultation with one of our healthcare professionals.</p>
+        </div>
+      </div>
+    </section>
+    <!-- End Banner  -->
+    <!-- Start Appointment -->
+    <section>
+      <div class="cs_height_200 cs_height_xl_150 cs_height_lg_110"></div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-7">
+            <h2 class="cs_fs_40 cs_medium mb-0">Symptom Selector</h2>
+            <div class="cs_height_42 cs_height_xl_25"></div>
+            <div class="row">
+
+
+
+
+
+                <div class="dropdown">
+                    <input type="text" id="symptomSearch" placeholder="Search symptoms..." onkeyup="filterSymptoms()" onclick="filterSymptoms()" class="cs_form_field" style="width:900px;">
+                    <div id="symptomDropdown" class="dropdown-content" style="color:#476584;">
+                        <!-- Symptom options generated dynamically -->
+                    </div>
+                </div>
+
+
+
+
+                <div style="margin-top:20px;">
+                    <h4>Selected Symptoms:</h4>
+                    <ul id="selectedSymptomsList" class="cs_input_label cs_heading_color"></ul>
+                </div>
+
+
+
+
+
+
+          
+      
+       
+          
+              <div class="col-lg-12">
+                <div class="cs_height_18"></div>
+                <button class="cs_btn cs_style_1"  id="predictButton">
+                  <span>Submit</span>
+                  <i>
+                    <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+                    <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+                  </i>
+                </button>
+              </div>
+            </div>
+          </div>
+     
+        </div>
+      </div>
+    </section>
+
+
+    <section class="cs_shape_wrap">
+        <div class="cs_shape_1 cs_position_5"></div>
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-4">
+              <div class="cs_section_heading cs_style_1">
+                <h2 class="cs_section_title cs_fs_72 m-0" id="disease"></h2>
+                <div class="cs_height_54 cs_height_xl_30"></div>
+                <p class="m-0" id="description" style="color:red;font-size:25px;"></p>
+                <div class="cs_height_120 cs_height_xl_60"></div>
+              </div>
+            </div>
+            <div class="col-lg-7 offset-lg-1">
+              <img src="../static/assets/bq3.jpeg" alt="">
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- End Department Section -->
+      <!-- Start Treatments Section -->
+      <section>
+        <div class="cs_height_170 cs_height_xl_145 cs_height_lg_90"></div>
+        <div class="container">
+          <div class="cs_section_heading cs_style_1">
+           {# <h3 class="cs_section_subtitle text-uppercase cs_accent_color cs_semibold m-0 cs_accent_color cs_fs_32">MORE TYPE OF</h3> #}
+            <div class="cs_height_5"></div>
+            <h2 class="cs_section_title cs_fs_72 m-0">Recommendations</h2>
+          </div>
+          <div class="cs_height_70 cs_height_lg_50"></div>
+          <div class="cs_iconbox_8_wrap cs_radius_30">
+            <div class="row">
+              <div class="col-xl-3 col-md-6">
+                <div class="cs_iconbox cs_style_8 text-center cs_radius_20">
+                  <div class="cs_iconbox_icon rounded-circle cs_center"><img src="../static/assets/img/departments/icon_9.svg" alt="Icon"></div>
+                  <h2 class="cs_iconbox_title cs_semibold cs_fs_32">Medications</h2>
+                  <p class="cs_iconbox_subtitle m-0" id="medication"></p>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6">
+                <div class="cs_iconbox cs_style_8 text-center cs_radius_20">
+                  <div class="cs_iconbox_icon rounded-circle cs_center"><img src="../static/assets/img/departments/icon_10.svg" alt="Icon"></div>
+                  <h2 class="cs_iconbox_title cs_semibold cs_fs_32">Precautions</h2>
+                  <p class="cs_iconbox_subtitle m-0" id="precautions"></p>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6">
+                <div class="cs_iconbox cs_style_8 text-center cs_radius_20">
+                  <div class="cs_iconbox_icon rounded-circle cs_center"><img src="../static/assets/img/departments/icon_11.svg" alt="Icon"></div>
+                  <h2 class="cs_iconbox_title cs_semibold cs_fs_32">Diet Recommendations</h2>
+                  <p class="cs_iconbox_subtitle m-0" id="diet"></p>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6">
+                <div class="cs_iconbox cs_style_8 text-center cs_radius_20">
+                  <div class="cs_iconbox_icon rounded-circle cs_center"><img src="../static/assets/img/departments/icon_12.svg" alt="Icon"></div>
+                  <h2 class="cs_iconbox_title cs_semibold cs_fs_32">Workout Recommendations</h2>
+                  <p class="cs_iconbox_subtitle m-0" id="workout"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    <!-- End Appointment -->
+    <div class="cs_height_200 cs_height_xl_150 cs_height_lg_110"></div>
+
+
+
+    <script>
+        const symptoms_dict = {'itching': 0, 'skin_rash': 1, 'nodal_skin_eruptions': 2, 'continuous_sneezing': 3, 'shivering': 4, 'chills': 5, 'joint_pain': 6, 'stomach_pain': 7, 'acidity': 8, 'ulcers_on_tongue': 9, 'muscle_wasting': 10, 'vomiting': 11, 'burning_micturition': 12, 'spotting_ urination': 13, 'fatigue': 14, 'weight_gain': 15, 'anxiety': 16, 'cold_hands_and_feets': 17, 'mood_swings': 18, 'weight_loss': 19, 'restlessness': 20, 'lethargy': 21, 'patches_in_throat': 22, 'irregular_sugar_level': 23, 'cough': 24, 'high_fever': 25, 'sunken_eyes': 26, 'breathlessness': 27, 'sweating': 28, 'dehydration': 29, 'indigestion': 30, 'headache': 31, 'yellowish_skin': 32, 'dark_urine': 33, 'nausea': 34, 'loss_of_appetite': 35, 'pain_behind_the_eyes': 36, 'back_pain': 37, 'constipation': 38, 'abdominal_pain': 39, 'diarrhoea': 40, 'mild_fever': 41, 'yellow_urine': 42, 'yellowing_of_eyes': 43, 'acute_liver_failure': 44, 'fluid_overload': 45, 'swelling_of_stomach': 46, 'swelled_lymph_nodes': 47, 'malaise': 48, 'blurred_and_distorted_vision': 49, 'phlegm': 50, 'throat_irritation': 51, 'redness_of_eyes': 52, 'sinus_pressure': 53, 'runny_nose': 54, 'congestion': 55, 'chest_pain': 56, 'weakness_in_limbs': 57, 'fast_heart_rate': 58, 'pain_during_bowel_movements': 59, 'pain_in_anal_region': 60, 'bloody_stool': 61, 'irritation_in_anus': 62, 'neck_pain': 63, 'dizziness': 64, 'cramps': 65, 'bruising': 66, 'obesity': 67, 'swollen_legs': 68, 'swollen_blood_vessels': 69, 'puffy_face_and_eyes': 70, 'enlarged_thyroid': 71, 'brittle_nails': 72, 'swollen_extremeties': 73, 'excessive_hunger': 74, 'extra_marital_contacts': 75, 'drying_and_tingling_lips': 76, 'slurred_speech': 77, 'knee_pain': 78, 'hip_joint_pain': 79, 'muscle_weakness': 80, 'stiff_neck': 81, 'swelling_joints': 82, 'movement_stiffness': 83, 'spinning_movements': 84, 'loss_of_balance': 85, 'unsteadiness': 86, 'weakness_of_one_body_side': 87, 'loss_of_smell': 88, 'bladder_discomfort': 89, 'foul_smell_of urine': 90, 'continuous_feel_of_urine': 91, 'passage_of_gases': 92, 'internal_itching': 93, 'toxic_look_(typhos)': 94, 'depression': 95, 'irritability': 96, 'muscle_pain': 97, 'altered_sensorium': 98, 'red_spots_over_body': 99, 'belly_pain': 100, 'abnormal_menstruation': 101, 'dischromic _patches': 102, 'watering_from_eyes': 103, 'increased_appetite': 104, 'polyuria': 105, 'family_history': 106, 'mucoid_sputum': 107, 'rusty_sputum': 108, 'lack_of_concentration': 109, 'visual_disturbances': 110, 'receiving_blood_transfusion': 111, 'receiving_unsterile_injections': 112, 'coma': 113, 'stomach_bleeding': 114, 'distention_of_abdomen': 115, 'history_of_alcohol_consumption': 116, 'fluid_overload.1': 117, 'blood_in_sputum': 118, 'prominent_veins_on_calf': 119, 'palpitations': 120, 'painful_walking': 121, 'pus_filled_pimples': 122, 'blackheads': 123, 'scurring': 124, 'skin_peeling': 125, 'silver_like_dusting': 126, 'small_dents_in_nails': 127, 'inflammatory_nails': 128, 'blister': 129, 'red_sore_around_nose': 130, 'yellow_crust_ooze': 131}
+        // Populate dropdown with symptoms
+        function populateDropdown() {
+            const dropdown = document.getElementById('symptomDropdown');
+            for (const symptom in symptoms_dict) {
+                const symptomDiv = document.createElement('div');
+                symptomDiv.textContent = symptom.replace(/_/g, ' '); // Replace underscores with spaces
+                symptomDiv.onclick = function() { selectSymptom(symptom); };
+                dropdown.appendChild(symptomDiv);
+            }
+        }
+    
+        function filterSymptoms() {
+            const input = document.getElementById('symptomSearch');
+            const filter = input.value.toLowerCase();
+            const dropdown = document.getElementById('symptomDropdown');
+            const symptoms = dropdown.getElementsByTagName('div');
+    
+            dropdown.classList.add('show');
+    
+            for (let i = 0; i < symptoms.length; i++) {
+                const textValue = symptoms[i].textContent || symptoms[i].innerText;
+                symptoms[i].style.display = textValue.toLowerCase().indexOf(filter) > -1 ? "" : "none";
+            }
+        }
+    
+        function selectSymptom(symptom) {
+            const selectedList = document.getElementById('selectedSymptomsList');
+            const listItem = document.createElement('li');
+            listItem.textContent = symptom.replace(/_/g, ' '); // Replace underscores with spaces
+    
+            // Create delete button
+            const deleteBtn = document.createElement('span');
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.onclick = function() {
+                selectedList.removeChild(listItem); // Remove the list item on click
+            };
+    
+            listItem.appendChild(deleteBtn);
+            selectedList.appendChild(listItem);
+    
+            // Clear search input and hide dropdown
+            document.getElementById('symptomSearch').value = '';
+            document.getElementById('symptomDropdown').classList.remove('show');
+        }
+    
+        document.getElementById('predictButton').onclick = function() {
+            predictDisease();
+        };
+    
+        function predictDisease() {
+            const selectedSymptoms = [];
+            const selectedListItems = document.getElementById('selectedSymptomsList').getElementsByTagName('li');
+    
+            for (let i = 0; i < selectedListItems.length; i++) {
+                const symptomText = selectedListItems[i].textContent.replace('Delete', '').trim();
+                const symptomKey = Object.keys(symptoms_dict).find(key => key.replace(/_/g, ' ') === symptomText);
+                if (symptomKey) {
+                    selectedSymptoms.push(symptomKey);
+                }
+            }
+    
+            if (selectedSymptoms.length === 0) {
+                document.getElementById('response').textContent = 'Please select at least one symptom.';
+                return;
+            }
+    
+            // Make API call
+            fetch('/predict', { // Replace with your API endpoint
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ symptoms: selectedSymptoms })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data)
+                    if (data && data.details) {
+                const diseaseInfo = data.details;
+                const predictedDisease = data.disease || 'No disease predicted';
+                const description = diseaseInfo.description || 'No description available';
+                const diet = diseaseInfo.diet || 'No diet recommendations available';
+                const medication = diseaseInfo.medication || 'No medication recommendations available';
+                const precautions = diseaseInfo.precautions.join(', ') || 'No precautions available';
+                const symptomsList = diseaseInfo.symptoms.join(', ') || 'No symptoms available';
+                const workout = diseaseInfo.workout || 'No workout recommendations available';
+
+
+                document.getElementById("disease").innerHTML="Predicted Disease : " +predictedDisease
+                document.getElementById("description").innerHTML=description
+                document.getElementById("medication").innerHTML=medication
+                document.getElementById("workout").innerHTML=workout
+                document.getElementById("diet").innerHTML=diet
+                document.getElementById("precautions").innerHTML=precautions
+    
+                // Update the UI with the information
+                document.getElementById('response').innerHTML = `
+                    <h3>Predicted Disease: ${predictedDisease}</h3>
+                    <p><strong>Description:</strong> ${description}</p>
+                    <p><strong>Symptoms:</strong> ${symptomsList}</p>
+                    <p><strong>Diet Recommendations:</strong> ${diet}</p>
+                    <p><strong>Medication:</strong> ${medication}</p>
+                    <p><strong>Precautions:</strong> ${precautions}</p>
+                    <p><strong>Workout Recommendations:</strong> ${workout}</p>
+                `;
+            } else {
+                document.getElementById('predictedDisease').textContent = "Error: Unable to retrieve disease details.";
+            }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('response').textContent = 'An error occurred while making the prediction.';
+            });
+        }
+    
+        // Initialize dropdown
+        populateDropdown();
+    </script>
+    <!-- Start Footer -->
+    {% endblock body %}

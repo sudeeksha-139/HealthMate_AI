@@ -1,0 +1,741 @@
+{% extends "base.html" %}
+{% block body %}
+
+
+
+<div class="cs_sidenav">
+  <div class="cs_sidenav_overlay"></div>
+  <div class="cs_sidenav_in">
+    <button class="cs_close" type="button"><img src="../static/assets/img/icons/close.svg" alt="Close"></button>
+    <div class="cs_logo_box">
+      <img src="../static/assets/img/logo.svg" alt="Logo">
+      <div class="cs_height_15"></div>
+      <h3 class="cs_fs_24 cs_semibold mb-0">Your Smart Symptom Checker</h3>
+    </div>
+    <div class="cs_height_35"></div>
+    <hr>
+    <div class="cs_height_70 cs_height_lg_50"></div>
+    <div class="cs_iconbox cs_style_11 cs_radius_25">
+      <div class="cs_iconbox_icon">
+        <img src="../static/assets/img/contact/icon_1.svg" alt="Icon">
+      </div>
+      <div class="cs_iconbox_right">
+        <h3 class="cs_iconbox_title cs_fs_24 mb-0">Contact Us</h3>
+        <p class="cs_iconbox_subtitle mb-0 cs_heading_color">+1 234-567-890</p>
+      </div>
+    </div>
+    <div class="cs_height_30"></div>
+    <div class="cs_iconbox cs_style_11 cs_radius_25">
+      <div class="cs_iconbox_icon">
+        <img src="../static/assets/img/contact/icon_2.svg" alt="Icon">
+      </div>
+      <div class="cs_iconbox_right">
+        <h3 class="cs_iconbox_title cs_fs_24 mb-0">Email</h3>
+        <p class="cs_iconbox_subtitle mb-0 cs_heading_color"><a href="mailto:support@HealthMateAI.com">support@HealthMateAI.com</a></p>
+      </div>
+    </div>
+    <div class="cs_height_30"></div>
+    <div class="cs_iconbox cs_style_11 cs_radius_25">
+      <div class="cs_iconbox_icon">
+        <img src="../static/assets/img/contact/icon_3.svg" alt="Icon">
+      </div>
+      <div class="cs_iconbox_right">
+        <h3 class="cs_iconbox_title cs_fs_24 mb-0">Our Location</h3>
+        <p class="cs_iconbox_subtitle mb-0 cs_heading_color">456 Health Ave, Wellness City, 98765</p>
+      </div>
+    </div>
+    <div class="cs_height_60"></div>
+    <div class="cs_newsletter cs_style1">
+      <h2 class="cs_newsletter_title">Stay Informed</h2>
+      <div class="cs_newsletter_subTitle">Get the latest health insights and AI-powered symptom analysis</div>
+      <form action="#" class="cs_newsletter_form">
+        <input type="email" class="cs_newsletter_input" placeholder="Enter your email">
+        <button class="cs_btn cs_style_1">
+          <span>Subscribe</span>
+          <i>
+            <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+            <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+          </i>
+        </button>
+      </form>
+    </div>
+    <div class="cs_height_70 cs_height_lg_50"></div>
+    <hr>
+    <div class="cs_height_70 cs_height_lg_50"></div>
+    <div class="cs_social_links_wrap">
+      <h2>Connect with HealthMateAI</h2>
+      <div class="cs_social_links">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="cs_header_search">
+      <div class="cs_header_search_in">
+        <div class="container">
+          <div class="cs_header_search_box">
+            <form action="#" class="cs_search_form">
+              <input type="text" placeholder="Search Doctors">
+              <button class="cs_search_btn">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8.07914 0C3.62682 0 0 3.62558 0 8.07641C0 12.5272 3.62682 16.1599 8.07914 16.1599C9.98086 16.1599 11.7299 15.4936 13.1122 14.3875L16.4775 17.7498C16.6473 17.9126 16.8741 18.0024 17.1094 18C17.3446 17.9975 17.5695 17.9032 17.736 17.737C17.9025 17.5708 17.9972 17.3461 17.9999 17.111C18.0027 16.8758 17.9132 16.6489 17.7506 16.4789L14.3853 13.1148C15.4928 11.7308 16.16 9.97968 16.16 8.07641C16.16 3.62558 12.5315 0 8.07914 0ZM8.07914 1.79517C11.561 1.79517 14.3625 4.59577 14.3625 8.07641C14.3625 11.557 11.561 14.3647 8.07914 14.3647C4.59732 14.3647 1.79575 11.557 1.79575 8.07641C1.79575 4.59577 4.59732 1.79517 8.07914 1.79517Z" fill="currentColor"></path>
+                </svg>                
+              </button>
+            </form>
+            <button class="cs_close" type="button"><img src="../static/assets/img/icons/close.svg" alt="Close"></button>
+          </div>
+        </div>
+      </div>
+      <div class="cs_sidenav_overlay"></div>
+    </div>
+    <!-- End Header Section -->
+    <!-- Start Hero -->
+    <section class="cs_hero cs_style_2 cs_bg_filed" data-src="../static/assets/img/home_2/hero_bg.jpg">
+      <div class="container">
+        <div class="cs_hero_text">
+          <h1 class="cs_hero_title cs_white_color cs_fs_84">AI-Powered Symptom Analysis for Smarter Health Decisions</h1>
+          <div class="cs_hero_text_in">
+            <div class="cs_hero_btn cs_white_color">
+              <a href="#" class="cs_text_btn">Try HealthMateAI</a>
+            </div>
+            <p class="cs_hero_subtitle cs_white_color">
+              HealthMateAI uses advanced AI to analyze symptoms and provide potential health insights, helping you take proactive steps for better well-being.
+            </p>
+          </div>
+        </div>
+        <img src="../static/assets/img/home_2/patents.png" alt="Hero" class="cs_hero_patents">
+      </div>
+      <div class="container">
+        <div class="cs_hero_bottom">
+          <div class="cs_hero_bottom_left">
+            <div class="cs_hero_btn_wrap">
+              <a href="https://www.youtube.com/embed/VcaAVWtP48A" class="cs_video_open cs_white_color cs_text_btn_2 cs_fs_20">
+                <span class="cs_text_btn_icon">
+                  <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M42.739 7.26089C32.8938 -2.48797 17.0097 -2.40994 7.26088 7.43526C-2.42029 17.2121 -2.42029 32.9623 7.26088 42.7392C17.1061 52.488 32.9902 52.41 42.739 42.5648C52.4202 32.788 52.4202 17.0377 42.739 7.26089ZM25 48.0713C12.2783 48.0713 1.92868 37.7217 1.92868 25C1.92868 12.2782 12.2782 1.9288 25 1.9288C37.7217 1.9288 48.0712 12.2784 48.0712 25.0001C48.0712 37.7218 37.7216 48.0713 25 48.0713Z" fill="currentColor"/>
+                    <path d="M38.5996 24.1265V24.1277L18.2308 12.368C17.7487 12.0897 17.1322 12.2548 16.8539 12.737C16.7655 12.8901 16.7189 13.0637 16.7189 13.2405V36.7598C16.7191 37.3164 17.1707 37.7676 17.7273 37.7672C17.9041 37.7671 18.0778 37.7206 18.2309 37.6322L38.5997 25.8725C39.0819 25.5943 39.2471 24.9778 38.9689 24.4956C38.8803 24.3423 38.753 24.215 38.5996 24.1265Z" fill="currentColor"/>
+                  </svg>                      
+                </span>
+                <span class="cs_text_btn_text">See how HealthMateAI works</span>
+              </a>
+            </div>
+          </div>
+          <div class="cs_hero_bottom_right">
+            <div class="cs_hero_funfact text-center">
+              <div class="cs_hero_funfact_col">
+                <h3 class="cs_white_color cs_fs_72"><span class="odometer" data-count-to="1000"></span>+</h3>
+                <p class="cs_white_color mb-0">Symptoms analyzed daily</p>
+              </div>
+              <div class="cs_hero_funfact_col">
+                <h3 class="cs_white_color cs_fs_72"><span class="odometer" data-count-to="98"></span>%</h3>
+                <p class="cs_white_color mb-0">Accuracy in symptom detection</p>
+              </div>
+              <div class="cs_hero_funfact_col">
+                <h3 class="cs_white_color cs_fs_72"><span class="odometer" data-count-to="50000"></span>+</h3>
+                <p class="cs_white_color mb-0">Users benefiting worldwide</p>
+              </div>
+              <div class="cs_hero_funfact_col">
+                <h3 class="cs_white_color cs_fs_72"><span class="odometer" data-count-to="24"></span>/7</h3>
+                <p class="cs_white_color mb-0">Health insights available</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- End Hero -->
+    <!-- Start About Section -->
+    <section class="cs_about cs_style_2 cs_shape_wrap">
+      <div class="cs_shape_3">
+        <svg width="738" height="1021" viewBox="0 0 738 1021" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path opacity="0.3" d="M506.527 867.937C615.393 1097.48 818.459 1018.63 907.122 949.788C1042.42 829.481 1036.04 611.775 1029.54 527.791C1024.34 460.604 1062.82 284.256 1082.7 204.481C1083.75 -64.008 818.226 5.58123 770.748 15.9811C723.269 26.3809 576.724 101.716 421.771 86.8061C297.808 74.8779 186.268 99.512 145.993 113.32C-23.6388 193.807 -2.65999 291.251 7.10276 333.378C16.8655 375.504 69.7486 450.893 258.934 518.436C410.283 572.47 487.55 773.465 506.527 867.937Z" fill="url(#paint0_linear_6_231)"/>
+          <defs>
+            <linearGradient id="paint0_linear_6_231" x1="916.904" y1="949.82" x2="393.707" y2="-20.953" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#86BBF1" offset="0"/>
+              <stop offset="1" stop-color="#D2EAEF"/>
+            </linearGradient>
+          </defs>
+        </svg> 
+      </div>
+      <div class="cs_height_190 cs_height_xl_150 cs_height_lg_105"></div>
+      <div class="container">
+        <div class="row align-items-end cs_gap_y_50">
+          <div class="col-xl-6">
+            <div class="cs_section_heading cs_style_1">
+              <h3 class="cs_section_subtitle text-uppercase cs_accent_color cs_semibold m-0 cs_accent_color cs_fs_32">ABOUT US</h3>
+              <div class="cs_height_5"></div>
+              <h2 class="cs_section_title cs_fs_72 m-0">Your AI-Powered Health Companion</h2>
+              <div class="cs_height_85 cs_height_xl_40 cs_height_lg_30"></div>
+              <p class="m-0">
+                Our platform is designed to assist users in identifying potential health conditions based on symptoms and providing personalized recommendations. 
+                We offer AI-driven predictions, expert-backed **drug, workout, diet, and precautionary** guidance to help individuals make informed health decisions.
+              </p>
+            </div>
+          </div>
+          <div class="col-xl-6">
+            <div class="cs_about_img">
+              <img src="../static/assets/img/home_2/about.jpg" alt="About" class="cs_radius_30 w-100">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cs_height_190 cs_height_xl_145 cs_height_lg_105"></div>
+    </section>
+    
+    
+    
+    <!-- End About Section -->
+    <!-- Start Departement Section -->
+    <section>
+      <div class="container">
+        <div class="cs_section_heading cs_style_1 text-center">
+          <h3 class="cs_section_subtitle text-uppercase cs_accent_color cs_semibold m-0 cs_accent_color cs_fs_32">OUR SERVICES</h3>
+          <div class="cs_height_5"></div>
+          <h2 class="cs_section_title cs_fs_72 m-0">Your Health, Our Priority</h2>
+        </div>
+        <div class="cs_height_72 cs_height_lg_50"></div>
+        <div class="row">
+          <div class="col-xl-4 col-md-6">
+            <a href="department-details.html" class="cs_iconbox cs_style_2">
+              <div class="cs_iconbox_icon">
+                <img src="../static/assets/img/home_2/department_icon_1.svg" alt="Icon">            
+              </div>
+              <h2 class="cs_iconbox_title cs_fs_32 cs_semibold m-0">Symptom-Based Disease Prediction</h2>
+     
+            </a>
+          </div>
+          <div class="col-xl-4 col-md-6">
+            <a href="department-details.html" class="cs_iconbox cs_style_2">
+              <div class="cs_iconbox_icon">
+                <img src="../static/assets/img/home_2/department_icon_2.svg" alt="Icon">                               
+              </div>
+              <h2 class="cs_iconbox_title cs_fs_32 cs_semibold m-0">Medication & Drug Recommendations</h2>
+        
+            </a>
+          </div>
+          <div class="col-xl-4 col-md-6">
+            <a href="department-details.html" class="cs_iconbox cs_style_2">
+              <div class="cs_iconbox_icon">
+                <img src="../static/assets/img/home_2/department_icon_3.svg" alt="Icon">  
+              </div>
+              <h2 class="cs_iconbox_title cs_fs_32 cs_semibold m-0">Personalized Workout Plans</h2>
+            
+            </a>
+          </div>
+          <div class="col-xl-4 col-md-6">
+            <a href="department-details.html" class="cs_iconbox cs_style_2">
+              <div class="cs_iconbox_icon">
+                <img src="../static/assets/img/home_2/department_icon_4.svg" alt="Icon">                    
+              </div>
+              <h2 class="cs_iconbox_title cs_fs_32 cs_semibold m-0">Diet & Nutrition Guidance</h2>
+        
+            </a>
+          </div>
+          <div class="col-xl-4 col-md-6">
+            <a href="department-details.html" class="cs_iconbox cs_style_2">
+              <div class="cs_iconbox_icon">
+                <img src="../static/assets/img/home_2/department_icon_5.svg" alt="Icon">               
+              </div>
+              <h2 class="cs_iconbox_title cs_fs_32 cs_semibold m-0">Precautionary Health Measures</h2>
+     
+            </a>
+          </div>
+          <div class="col-xl-4 col-md-6">
+            <a href="department-details.html" class="cs_iconbox cs_style_2">
+              <div class="cs_iconbox_icon">
+                <img src="../static/assets/img/home_2/department_icon_6.svg" alt="Icon">                  
+              </div>
+              <h2 class="cs_iconbox_title cs_fs_32 cs_semibold m-0">Mental Health & Wellness</h2>
+       
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="cs_height_125 cs_height_xl_125 cs_height_lg_85"></div>
+    </section>
+    
+    <!-- End Departement Section -->
+    <!-- Start Testimonial Section -->
+  <section class="cs_bg_filed" data-src="../static/assets/img/home_2/testimonial_bg.svg">
+  <div class="cs_height_190 cs_height_xl_145 cs_height_lg_105"></div>
+  <div class="container">
+    <div class="cs_testimonial_carousel cs_gap_20 position-relative">
+      <div class="cs_slider_heading_1">
+        <div class="cs_section_heading cs_style_1">
+          <h3 class="cs_section_subtitle text-uppercase cs_accent_color cs_semibold m-0 cs_fs_32">TESTIMONIALS</h3>
+          <div class="cs_height_5"></div>
+          <h2 class="cs_section_title cs_fs_72 m-0">What Our Users Say <br> About HealthMateAI AI</h2>
+        </div>
+        <div class="cs_slider_navigation cs_style_1">
+          <div class="cs_slider_prev cs_center"><img src="../static/assets/img/icons/left_arrow_blue.svg" alt="Prev"></div>
+          <div class="cs_slider_next cs_center"><img src="../static/assets/img/icons/right_arrow_blue.svg" alt="Next"></div>
+        </div>
+      </div>
+      <div class="cs_height_70 cs_height_lg_30"></div>
+      <div class="cs_slider_activate">
+        <!-- First Testimonial -->
+        <div class="cs_slide">
+          <div class="cs_testimonial cs_style_2">
+            <div class="cs_testimonial_text cs_radius_25 cs_white_bg cs_fs_24">
+              <div class="cs_quote_icon">
+                <svg width="50" height="38" viewBox="0 0 50 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M39.5536 13.8357C39.4529 12.689 39.5299 9.57182 42.365 5.23719C42.5794 4.9101 42.5405 4.46895 42.2742 4.18851C41.1184 2.97105 40.4027 2.20281 39.9008 1.66522C39.2408 0.956385 38.9395 0.633403 38.4984 0.212251C38.204 -0.0665425 37.7584 -0.0713971 37.4609 0.201883C32.5193 4.73095 27.0307 14.0896 27.8249 25.5554C28.2903 32.2879 32.9527 37.1746 38.9105 37.1746C45.0246 37.1746 49.999 31.9359 49.999 25.4959C49.999 19.2832 45.3695 14.1884 39.5536 13.8357ZM38.9105 35.5288C33.7941 35.5288 29.788 31.2842 29.3829 25.4364C28.4895 12.5411 35.7671 4.1644 37.9659 1.94648C38.1803 2.16907 38.4252 2.43099 38.7861 2.81833C39.2209 3.28441 39.8161 3.92247 40.7163 4.87397C37.2747 10.459 37.924 14.4384 38.2085 15.0089C38.3436 15.2798 38.6205 15.4622 38.9105 15.4622C44.1633 15.4622 48.4365 19.9631 48.4365 25.4959C48.4365 31.0279 44.1633 35.5288 38.9105 35.5288Z" fill="#307BC4"/>
+                  <path d="M11.8071 13.8355C11.7056 12.692 11.7803 9.57721 14.6185 5.23699C14.8321 4.90989 14.7939 4.46874 14.5277 4.1883C13.3741 2.97323 12.6592 2.20581 12.158 1.66822C11.4958 0.957825 11.1936 0.633938 10.7527 0.212046C10.4582 -0.0667479 10.0126 -0.0707801 9.7151 0.200854C4.77354 4.72993 -0.715834 14.087 0.0768219 25.5552C0.543775 32.2868 5.20682 37.1744 11.1646 37.1744C17.2789 37.1744 22.2532 31.9357 22.2532 25.4957C22.2532 19.2823 17.6237 14.1867 11.8071 13.8355ZM11.1646 35.5286C6.04917 35.5286 2.04065 31.284 1.63479 25.4354C0.743697 12.5369 8.02135 4.16337 10.2201 1.94627C10.4353 2.16886 10.681 2.43243 11.0426 2.82059C11.4767 3.28667 12.071 3.92391 12.9698 4.87377C9.52815 10.4596 10.1774 14.4381 10.462 15.0079C10.5971 15.2787 10.8747 15.462 11.1646 15.462C16.4175 15.462 20.6907 19.9629 20.6907 25.4957C20.6907 31.0277 16.4175 35.5286 11.1646 35.5286Z" fill="#307BC4"/>
+                </svg>                    
+              </div>
+              <p>
+                “I was amazed by how quickly HealthMateAI AI analyzed my symptoms and provided insightful disease predictions along with personalized dietary and workout recommendations. It really helped me take proactive control of my health!”
+              </p>
+              <div class="cs_rating cs_accent_color" data-rating="5">
+                <div class="cs_rating_bg">
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <div class="cs_rating_percentage">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <div class="cs_testimonial_meta">
+              <div class="cs_testimonial_avatar"><img src="../static/assets/img/home_1/avatar_1.png" alt="Avatar"></div>
+              <div class="cs_testimonial_meta_right">
+                <h3 class="cs_fs_24 cs_semibold m-0 text-uppercase">ALEXANDRA SMITH</h3>
+                <p class="cs_heading_color m-0">Texas, USA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Second Testimonial -->
+        <div class="cs_slide">
+          <div class="cs_testimonial cs_style_2">
+            <div class="cs_testimonial_text cs_radius_25 cs_white_bg cs_fs_24">
+              <div class="cs_quote_icon">
+                <svg width="50" height="38" viewBox="0 0 50 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M39.5536 13.8357C39.4529 12.689 39.5299 9.57182 42.365 5.23719C42.5794 4.9101 42.5405 4.46895 42.2742 4.18851C41.1184 2.97105 40.4027 2.20281 39.9008 1.66522C39.2408 0.956385 38.9395 0.633403 38.4984 0.212251C38.204 -0.0665425 37.7584 -0.0713971 37.4609 0.201883C32.5193 4.73095 27.0307 14.0896 27.8249 25.5554C28.2903 32.2879 32.9527 37.1746 38.9105 37.1746C45.0246 37.1746 49.999 31.9359 49.999 25.4959C49.999 19.2832 45.3695 14.1884 39.5536 13.8357ZM38.9105 35.5288C33.7941 35.5288 29.788 31.2842 29.3829 25.4364C28.4895 12.5411 35.7671 4.1644 37.9659 1.94648C38.1803 2.16907 38.4252 2.43099 38.7861 2.81833C39.2209 3.28441 39.8161 3.92247 40.7163 4.87397C37.2747 10.459 37.924 14.4384 38.2085 15.0089C38.3436 15.2798 38.6205 15.4622 38.9105 15.4622C44.1633 15.4622 48.4365 19.9631 48.4365 25.4959C48.4365 31.0279 44.1633 35.5288 38.9105 35.5288Z" fill="#307BC4"/>
+                  <path d="M11.8071 13.8355C11.7056 12.692 11.7803 9.57721 14.6185 5.23699C14.8321 4.90989 14.7939 4.46874 14.5277 4.1883C13.3741 2.97323 12.6592 2.20581 12.158 1.66822C11.4958 0.957825 11.1936 0.633938 10.7527 0.212046C10.4582 -0.0667479 10.0126 -0.0707801 9.7151 0.200854C4.77354 4.72993 -0.715834 14.087 0.0768219 25.5552C0.543775 32.2868 5.20682 37.1744 11.1646 37.1744C17.2789 37.1744 22.2532 31.9357 22.2532 25.4957C22.2532 19.2823 17.6237 14.1867 11.8071 13.8355ZM11.1646 35.5286C6.04917 35.5286 2.04065 31.284 1.63479 25.4354C0.743697 12.5369 8.02135 4.16337 10.2201 1.94627C10.4353 2.16886 10.681 2.43243 11.0426 2.82059C11.4767 3.28667 12.071 3.92391 12.9698 4.87377C9.52815 10.4596 10.1774 14.4381 10.462 15.0079C10.5971 15.2787 10.8747 15.462 11.1646 15.462C16.4175 15.462 20.6907 19.9629 20.6907 25.4957C20.6907 31.0277 16.4175 35.5286 11.1646 35.5286Z" fill="#307BC4"/>
+                </svg>                    
+              </div>
+              <p>
+                “Using HealthMateAI AI was a game-changer! Its precise symptom analysis not only flagged potential health issues but also gave me tailored advice on medication, diet, and exercise routines.”
+              </p>
+              <div class="cs_rating cs_accent_color" data-rating="5">
+                <div class="cs_rating_bg">
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <div class="cs_rating_percentage">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <div class="cs_testimonial_meta">
+              <div class="cs_testimonial_avatar"><img src="../static/assets/img/home_1/avatar_2.png" alt="Avatar"></div>
+              <div class="cs_testimonial_meta_right">
+                <h3 class="cs_fs_24 cs_semibold m-0 text-uppercase">MICHAEL REYES</h3>
+                <p class="cs_heading_color m-0">Florida, USA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Third Testimonial -->
+        <div class="cs_slide">
+          <div class="cs_testimonial cs_style_2">
+            <div class="cs_testimonial_text cs_radius_25 cs_white_bg cs_fs_24">
+              <div class="cs_quote_icon">
+                <svg width="50" height="38" viewBox="0 0 50 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M39.5536 13.8357C39.4529 12.689 39.5299 9.57182 42.365 5.23719C42.5794 4.9101 42.5405 4.46895 42.2742 4.18851C41.1184 2.97105 40.4027 2.20281 39.9008 1.66522C39.2408 0.956385 38.9395 0.633403 38.4984 0.212251C38.204 -0.0665425 37.7584 -0.0713971 37.4609 0.201883C32.5193 4.73095 27.0307 14.0896 27.8249 25.5554C28.2903 32.2879 32.9527 37.1746 38.9105 37.1746C45.0246 37.1746 49.999 31.9359 49.999 25.4959C49.999 19.2832 45.3695 14.1884 39.5536 13.8357ZM38.9105 35.5288C33.7941 35.5288 29.788 31.2842 29.3829 25.4364C28.4895 12.5411 35.7671 4.1644 37.9659 1.94648C38.1803 2.16907 38.4252 2.43099 38.7861 2.81833C39.2209 3.28441 39.8161 3.92247 40.7163 4.87397C37.2747 10.459 37.924 14.4384 38.2085 15.0089C38.3436 15.2798 38.6205 15.4622 38.9105 15.4622C44.1633 15.4622 48.4365 19.9631 48.4365 25.4959C48.4365 31.0279 44.1633 35.5288 38.9105 35.5288Z" fill="#307BC4"/>
+                  <path d="M11.8071 13.8355C11.7056 12.692 11.7803 9.57721 14.6185 5.23699C14.8321 4.90989 14.7939 4.46874 14.5277 4.1883C13.3741 2.97323 12.6592 2.20581 12.158 1.66822C11.4958 0.957825 11.1936 0.633938 10.7527 0.212046C10.4582 -0.0667479 10.0126 -0.0707801 9.7151 0.200854C4.77354 4.72993 -0.715834 14.087 0.0768219 25.5552C0.543775 32.2868 5.20682 37.1744 11.1646 37.1744C17.2789 37.1744 22.2532 31.9357 22.2532 25.4957C22.2532 19.2823 17.6237 14.1867 11.8071 13.8355ZM11.1646 35.5286C6.04917 35.5286 2.04065 31.284 1.63479 25.4354C0.743697 12.5369 8.02135 4.16337 10.2201 1.94627C10.4353 2.16886 10.681 2.43243 11.0426 2.82059C11.4767 3.28667 12.071 3.92391 12.9698 4.87377C9.52815 10.4596 10.1774 14.4381 10.462 15.0079C10.5971 15.2787 10.8747 15.462 11.1646 15.462C16.4175 15.462 20.6907 19.9629 20.6907 25.4957C20.6907 31.0277 16.4175 35.5286 11.1646 35.5286Z" fill="#307BC4"/>
+                </svg>                    
+              </div>
+              <p>
+                “Symtocheck AI truly simplifies healthcare. Its clear, data-driven insights about my symptoms and personalized precautions put my mind at ease and helped me make informed decisions.”
+              </p>
+              <div class="cs_rating cs_accent_color" data-rating="5">
+                <div class="cs_rating_bg">
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <div class="cs_rating_percentage">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <div class="cs_testimonial_meta">
+              <div class="cs_testimonial_avatar"><img src="../static/assets/img/home_1/avatar_1.png" alt="Avatar"></div>
+              <div class="cs_testimonial_meta_right">
+                <h3 class="cs_fs_24 cs_semibold m-0 text-uppercase">EMILY RODRIGUEZ</h3>
+                <p class="cs_heading_color m-0">California, USA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cs_pagination cs_style_1"></div>
+    </div>
+  </div>
+  <div class="cs_height_200 cs_height_xl_150 cs_height_lg_110"></div>
+</section>
+
+    <!-- End Testimonial Section -->
+    <!-- Start Working Process Section -->
+<section class="cs_shape_wrap">
+  <div class="cs_shape_1 cs_position_2"></div>
+  <div class="cs_height_185 cs_height_xl_140 cs_height_lg_100"></div>
+  <div class="container">
+    <div class="cs_section_heading cs_style_1 text-center">
+      <h2 class="cs_section_title cs_fs_72 m-0">How it Works</h2>
+    </div>
+    <div class="cs_height_105 cs_height_lg_50"></div>
+    <div class="cs_iconbox_3_wrap">
+
+      <!-- Step 1: Login -->
+      <div class="cs_iconbox cs_style_3">
+        <div class="cs_iconbox_left">
+          <div class="cs_iconbox_icon cs_center rounded-circle">
+            <!-- Icon for login -->
+            <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><path d="M35 10L25 20L15 10" stroke="#307BC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 20H5M25 20H5V25H25V20Z" stroke="#307BC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="cs_iconbox_right">
+          <h4 class="cs_iconbox_number">01</h4>
+          <h2 class="cs_iconbox_title cs_fs_32 cs_semibold">Login</h2>
+          <p class="cs_iconbox_subtitle m-0">
+            Sign in to your account to access personalized services. If you're new, create an account to get started.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2: Enter Symptoms -->
+      <div class="cs_iconbox cs_style_3">
+        <div class="cs_iconbox_left">
+          <div class="cs_iconbox_icon cs_center rounded-circle">
+            <!-- Icon for entering symptoms -->
+            <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><path d="M35 10L25 20L15 10" stroke="#307BC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 20H5M25 20H5V25H25V20Z" stroke="#307BC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="cs_iconbox_right">
+          <h4 class="cs_iconbox_number">02</h4>
+          <h2 class="cs_iconbox_title cs_fs_32 cs_semibold">Enter Symptoms</h2>
+          <p class="cs_iconbox_subtitle m-0">
+            Input your symptoms through an easy-to-use form. Our system will analyze your data for accurate results.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3: Model Analysis -->
+      <div class="cs_iconbox cs_style_3">
+        <div class="cs_iconbox_left">
+          <div class="cs_iconbox_icon cs_center rounded-circle">
+            <!-- Icon for analysis -->
+            <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" stroke="#307BC4" stroke-width="3" fill="none"/><path d="M25 10V25L40 30" stroke="#307BC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="cs_iconbox_right">
+          <h4 class="cs_iconbox_number">03</h4>
+          <h2 class="cs_iconbox_title cs_fs_32 cs_semibold">Model Analysis</h2>
+          <p class="cs_iconbox_subtitle m-0">
+            Our advanced machine learning model will process your symptoms and provide an in-depth analysis for accurate diagnosis.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 4: Get Prediction & Recommendations -->
+      <div class="cs_iconbox cs_style_3">
+        <div class="cs_iconbox_left">
+          <div class="cs_iconbox_icon cs_center rounded-circle">
+            <!-- Icon for prediction -->
+            <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" stroke="#307BC4" stroke-width="3" fill="none"/><path d="M25 10V25L40 30" stroke="#307BC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="cs_iconbox_right">
+          <h4 class="cs_iconbox_number">04</h4>
+          <h2 class="cs_iconbox_title cs_fs_32 cs_semibold">Get Prediction & Recommendations</h2>
+          <p class="cs_iconbox_subtitle m-0">
+            Based on the analysis, you will receive a personalized diagnosis along with treatment recommendations tailored to your condition.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- End Working Process Section -->
+    <!-- Start CTA Section -->
+   <section>
+  <div class="container mt-5">
+    <div class="cs_banner cs_style_2 cs_radius_25 cs_bg_filed" data-src="../static/assets/img/home_2/cta_bg.jpg">
+      <div class="cs_section_heading cs_style_1">
+        <h2 class="cs_section_title cs_fs_72 m-0 cs_white_color">Take Control of Your Health Today!</h2>
+        <div class="cs_height_22"></div>
+        <p class="m-0 cs_white_color cs_fs_20 cs_medium">Get personalized health predictions and treatment recommendations. <br>  try our symptom analysis tool now!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- End CTA Section -->
+    <!-- Start Blog Section -->
+
+    <!-- End Blog Section -->
+    <!-- Start FAQ Section -->
+{#   <section class="cs_shape_wrap">
+      <div class="cs_shape_1 cs_position_3"></div>
+      <div class="cs_height_190 cs_height_xl_145 cs_height_lg_105"></div>
+      <div class="container">
+        <div class="row">
+          <div class="col-xxl-4">
+            <div class="cs_section_heading cs_style_1">
+              <h3 class="cs_section_subtitle text-uppercase cs_accent_color cs_semibold m-0 cs_accent_color cs_fs_32">What People</h3>
+              <div class="cs_height_5"></div>
+              <h2 class="cs_section_title cs_fs_72 m-0">Usually Asked</h2>
+            </div>
+            <div class="cs_height_70 cs_height_lg_50"></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xxl-8 offset-xxl-4">
+            <div class="cs_accordians cs_style1 cs_type_1 cs_heading_color">
+              <div class="cs_accordian">
+                <h2 class="cs_accordian_head cs_heading_color">
+                  What services does ProHealth offer? 
+                  <span class="cs_accordian_arrow">
+                    <svg width="23" height="13" viewBox="0 0 23 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M22.9996 1.52904C23.0071 1.23098 22.9085 0.938281 22.7175 0.691638C22.5265 0.444996 22.2525 0.256664 21.9337 0.152828C21.615 0.048992 21.2674 0.0348107 20.939 0.112255C20.6107 0.1897 20.3181 0.354922 20.1018 0.584951L11.5264 9.36188L2.95408 0.58495C2.8207 0.425828 2.65137 0.292566 2.45653 0.193511C2.26169 0.094456 2.04557 0.0317421 1.82181 0.00929567C1.59805 -0.0131507 1.37146 0.00515451 1.15614 0.0630648C0.940819 0.120975 0.741392 0.217243 0.570471 0.345839C0.399549 0.474436 0.260902 0.632592 0.162918 0.810402C0.0649357 0.988212 0.00990291 1.18185 0.00121875 1.37918C-0.00746351 1.57651 0.0302848 1.77329 0.112352 1.95719C0.19442 2.14109 0.318905 2.30815 0.478018 2.44791L10.2836 12.4967C10.4372 12.6545 10.6278 12.7812 10.8427 12.8681C11.0575 12.955 11.2914 13 11.528 13C11.7646 13 11.9984 12.955 12.2132 12.8681C12.4281 12.7812 12.6189 12.6545 12.7725 12.4967L22.5875 2.44791C22.8447 2.19407 22.9905 1.86847 22.9996 1.52904Z" fill="#307BC4"/>
+                    </svg>
+                  </span>                 
+                </h2>
+                <div class="cs_accordian_body">
+                  <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesent voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui.</p>
+                </div>
+              </div><!-- .cs_accordian -->
+              <div class="cs_accordian">
+                <h2 class="cs_accordian_head cs_heading_color">
+                  How do I schedule an appointment with ProHealth?
+                  <span class="cs_accordian_arrow">
+                    <svg width="23" height="13" viewBox="0 0 23 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M22.9996 1.52904C23.0071 1.23098 22.9085 0.938281 22.7175 0.691638C22.5265 0.444996 22.2525 0.256664 21.9337 0.152828C21.615 0.048992 21.2674 0.0348107 20.939 0.112255C20.6107 0.1897 20.3181 0.354922 20.1018 0.584951L11.5264 9.36188L2.95408 0.58495C2.8207 0.425828 2.65137 0.292566 2.45653 0.193511C2.26169 0.094456 2.04557 0.0317421 1.82181 0.00929567C1.59805 -0.0131507 1.37146 0.00515451 1.15614 0.0630648C0.940819 0.120975 0.741392 0.217243 0.570471 0.345839C0.399549 0.474436 0.260902 0.632592 0.162918 0.810402C0.0649357 0.988212 0.00990291 1.18185 0.00121875 1.37918C-0.00746351 1.57651 0.0302848 1.77329 0.112352 1.95719C0.19442 2.14109 0.318905 2.30815 0.478018 2.44791L10.2836 12.4967C10.4372 12.6545 10.6278 12.7812 10.8427 12.8681C11.0575 12.955 11.2914 13 11.528 13C11.7646 13 11.9984 12.955 12.2132 12.8681C12.4281 12.7812 12.6189 12.6545 12.7725 12.4967L22.5875 2.44791C22.8447 2.19407 22.9905 1.86847 22.9996 1.52904Z" fill="#307BC4"/>
+                    </svg>
+                  </span> 
+                </h2>
+                <div class="cs_accordian_body">
+                  <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesent voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui.</p>
+                </div>
+              </div><!-- .cs_accordian -->
+              <div class="cs_accordian active">
+                <h2 class="cs_accordian_head cs_heading_color">
+                  Do you accept insurance?
+                  <span class="cs_accordian_arrow">
+                    <svg width="23" height="13" viewBox="0 0 23 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M22.9996 1.52904C23.0071 1.23098 22.9085 0.938281 22.7175 0.691638C22.5265 0.444996 22.2525 0.256664 21.9337 0.152828C21.615 0.048992 21.2674 0.0348107 20.939 0.112255C20.6107 0.1897 20.3181 0.354922 20.1018 0.584951L11.5264 9.36188L2.95408 0.58495C2.8207 0.425828 2.65137 0.292566 2.45653 0.193511C2.26169 0.094456 2.04557 0.0317421 1.82181 0.00929567C1.59805 -0.0131507 1.37146 0.00515451 1.15614 0.0630648C0.940819 0.120975 0.741392 0.217243 0.570471 0.345839C0.399549 0.474436 0.260902 0.632592 0.162918 0.810402C0.0649357 0.988212 0.00990291 1.18185 0.00121875 1.37918C-0.00746351 1.57651 0.0302848 1.77329 0.112352 1.95719C0.19442 2.14109 0.318905 2.30815 0.478018 2.44791L10.2836 12.4967C10.4372 12.6545 10.6278 12.7812 10.8427 12.8681C11.0575 12.955 11.2914 13 11.528 13C11.7646 13 11.9984 12.955 12.2132 12.8681C12.4281 12.7812 12.6189 12.6545 12.7725 12.4967L22.5875 2.44791C22.8447 2.19407 22.9905 1.86847 22.9996 1.52904Z" fill="#307BC4"/>
+                    </svg>
+                  </span> 
+                </h2>
+                <div class="cs_accordian_body">
+                  <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesent voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui.</p>
+                </div>
+              </div><!-- .cs_accordian -->
+              <div class="cs_accordian">
+                <h2 class="cs_accordian_head cs_heading_color">
+                  What should I bring to my appointment?
+                  <span class="cs_accordian_arrow">
+                    <svg width="23" height="13" viewBox="0 0 23 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M22.9996 1.52904C23.0071 1.23098 22.9085 0.938281 22.7175 0.691638C22.5265 0.444996 22.2525 0.256664 21.9337 0.152828C21.615 0.048992 21.2674 0.0348107 20.939 0.112255C20.6107 0.1897 20.3181 0.354922 20.1018 0.584951L11.5264 9.36188L2.95408 0.58495C2.8207 0.425828 2.65137 0.292566 2.45653 0.193511C2.26169 0.094456 2.04557 0.0317421 1.82181 0.00929567C1.59805 -0.0131507 1.37146 0.00515451 1.15614 0.0630648C0.940819 0.120975 0.741392 0.217243 0.570471 0.345839C0.399549 0.474436 0.260902 0.632592 0.162918 0.810402C0.0649357 0.988212 0.00990291 1.18185 0.00121875 1.37918C-0.00746351 1.57651 0.0302848 1.77329 0.112352 1.95719C0.19442 2.14109 0.318905 2.30815 0.478018 2.44791L10.2836 12.4967C10.4372 12.6545 10.6278 12.7812 10.8427 12.8681C11.0575 12.955 11.2914 13 11.528 13C11.7646 13 11.9984 12.955 12.2132 12.8681C12.4281 12.7812 12.6189 12.6545 12.7725 12.4967L22.5875 2.44791C22.8447 2.19407 22.9905 1.86847 22.9996 1.52904Z" fill="#307BC4"/>
+                    </svg>
+                  </span> 
+                </h2>
+                <div class="cs_accordian_body">
+                  <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesent voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui.</p>
+                </div>
+              </div><!-- .cs_accordian -->
+              <div class="cs_accordian">
+                <h2 class="cs_accordian_head cs_heading_color">
+                  How do I request a prescription refill?
+                  <span class="cs_accordian_arrow">
+                    <svg width="23" height="13" viewBox="0 0 23 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M22.9996 1.52904C23.0071 1.23098 22.9085 0.938281 22.7175 0.691638C22.5265 0.444996 22.2525 0.256664 21.9337 0.152828C21.615 0.048992 21.2674 0.0348107 20.939 0.112255C20.6107 0.1897 20.3181 0.354922 20.1018 0.584951L11.5264 9.36188L2.95408 0.58495C2.8207 0.425828 2.65137 0.292566 2.45653 0.193511C2.26169 0.094456 2.04557 0.0317421 1.82181 0.00929567C1.59805 -0.0131507 1.37146 0.00515451 1.15614 0.0630648C0.940819 0.120975 0.741392 0.217243 0.570471 0.345839C0.399549 0.474436 0.260902 0.632592 0.162918 0.810402C0.0649357 0.988212 0.00990291 1.18185 0.00121875 1.37918C-0.00746351 1.57651 0.0302848 1.77329 0.112352 1.95719C0.19442 2.14109 0.318905 2.30815 0.478018 2.44791L10.2836 12.4967C10.4372 12.6545 10.6278 12.7812 10.8427 12.8681C11.0575 12.955 11.2914 13 11.528 13C11.7646 13 11.9984 12.955 12.2132 12.8681C12.4281 12.7812 12.6189 12.6545 12.7725 12.4967L22.5875 2.44791C22.8447 2.19407 22.9905 1.86847 22.9996 1.52904Z" fill="#307BC4"/>
+                    </svg>
+                  </span> 
+                </h2>
+                <div class="cs_accordian_body">
+                  <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesent voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui.</p>
+                </div>
+              </div><!-- .cs_accordian -->
+            </div><!-- .cs_accordians -->
+          </div>
+        </div>
+      </div>
+      <div class="cs_height_200 cs_height_xl_150 cs_height_lg_110"></div>
+    </section>#}
+    <!-- End FAQ Section -->
+    <!-- Start Appointment  -->
+   {# <section class="cs_appointment_section_1 cs_bg_filed" data-src="../static/assets/img/home_2/appointment_bg.svg">
+      <div class="container">
+        <div class="cs_height_132 cs_height_lg_105"></div>
+        <div class="cs_appointment_img">
+          <img src="../static/assets/img/home_2/appointment_img.png" alt="Appointment">
+        </div>
+        <div class="row">
+          <div class="offset-lg-6 col-lg-6">
+            <div class="cs_section_heading cs_style_1">
+              <h3 class="cs_section_subtitle text-uppercase cs_accent_color cs_semibold m-0 cs_accent_color cs_fs_32">BOOK AN</h3>
+              <div class="cs_height_5"></div>
+              <h2 class="cs_section_title cs_fs_72 m-0">Appointment</h2>
+            </div>
+            <div class="cs_height_57"></div>
+            <form class="row">
+              <div class="col-lg-6">
+                <label class="cs_input_label cs_heading_color">Name</label>
+                <input type="text" class="cs_form_field" placeholder="David John">
+                <div class="cs_height_42 cs_height_xl_25"></div>
+              </div>
+              <div class="col-lg-6">
+                <label class="cs_input_label cs_heading_color">Phone Number</label>
+                <input type="text" class="cs_form_field" placeholder="(123) 456 - 789">
+                <div class="cs_height_42 cs_height_xl_25"></div>
+              </div>
+              <div class="col-lg-12">
+                <label class="cs_input_label cs_heading_color">Medical Record Number</label>
+                <input type="text" class="cs_form_field" placeholder="123456-7890-0987">
+                <div class="cs_height_42 cs_height_xl_25"></div>
+              </div>
+              <div class="col-lg-6">
+                <label class="cs_input_label cs_heading_color">Reason for Visit</label>
+                <select name="reason_for_visit" class="cs_select" data-placeholder="Reason for visit">
+                  <!-- <option></option> -->
+                  <option value="routine-checkup">Routine Checkup</option>
+                  <option value="Operation">Operation</option>
+                  <option value="pathology-est">Pathology Test</option>
+                  <option value="report-checkup">Report Checkup</option>
+                  <option value="other-reason">Other Reason</option>
+                </select>
+                <div class="cs_height_42 cs_height_xl_25"></div>
+              </div>
+              <div class="col-lg-6">
+                <label class="cs_input_label cs_heading_color">Department</label>
+                <select name="category" class="cs_select" data-placeholder="Category">
+                  <!-- <option></option> -->
+                  <option value="emergency-department">Emergency Department</option>
+                  <option value="pediatric-departement">Pediatric Departement</option>
+                  <option value="gynecology-department">Gynecology Department</option>
+                  <option value="cardiology-department">Cardiology Department</option>
+                  <option value="neurology-department">Neurology Department</option>
+                  <option value="psychiatry-department">Psychiatry Department</option>
+                  <option value="Others">Others</option>
+                </select>
+                <div class="cs_height_42 cs_height_xl_25"></div>
+              </div>
+              <div class="col-lg-6">
+                <label class="cs_input_label cs_heading_color">Preferred Date</label>
+                <div class="cs_with_icon_input">
+                  <input type="text" class="cs_form_field" id="datepicker" placeholder="August 24, 2023">
+                  <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <div class="cs_height_42 cs_height_xl_25"></div>
+              </div>
+              <div class="col-lg-6">
+                <label class="cs_input_label cs_heading_color">Preferred Time</label>
+                <div class="cs_with_icon_input">
+                  <input type="text" class="cs_form_field cs_timepicker" placeholder="10:00AM">
+                  <i class="fa-regular fa-clock"></i>
+                </div>
+                <div class="cs_height_42 cs_height_xl_25"></div>
+              </div>
+              <div class="col-lg-12">
+                <button class="cs_btn cs_style_1">
+                  <span>Submit</span>
+                  <i>
+                    <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+                    <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+                  </i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="cs_height_120 cs_height_lg_105"></div>
+      </div>
+    </section>#}
+    <!-- End Appointment  -->
+    <!-- Start Brands Section -->
+    <div class="cs_height_200 cs_height_xl_150 cs_height_lg_110"></div>
+    <div class="cs_brand_carousel">
+      <div class="cs_slider_activate">
+        <div class="cs_slide">
+          <div class="cs_brands cs_style_2">
+            <img src="../static/assets/img/brand_1.png" alt="Brand">
+          </div>
+        </div>
+        <div class="cs_slide">
+          <div class="cs_brands cs_style_2">
+            <img src="../static/assets/img/brand_2.png" alt="Brand">
+          </div>
+        </div>
+        <div class="cs_slide">
+          <div class="cs_brands cs_style_2">
+            <img src="../static/assets/img/brand_3.png" alt="Brand">
+          </div>
+        </div>
+        <div class="cs_slide">
+          <div class="cs_brands cs_style_2">
+            <img src="../static/assets/img/brand_4.png" alt="Brand">
+          </div>
+        </div>
+        <div class="cs_slide">
+          <div class="cs_brands cs_style_2">
+            <img src="../static/assets/img/brand_5.png" alt="Brand">
+          </div>
+        </div>
+        <div class="cs_slide">
+          <div class="cs_brands cs_style_2">
+            <img src="../static/assets/img/brand_6.png" alt="Brand">
+          </div>
+        </div>
+        <div class="cs_slide">
+          <div class="cs_brands cs_style_2">
+            <img src="../static/assets/img/brand_7.png" alt="Brand">
+          </div>
+        </div>
+        <div class="cs_slide">
+          <div class="cs_brands cs_style_2">
+            <img src="../static/assets/img/brand_8.png" alt="Brand">
+          </div>
+        </div>
+      </div>
+      <div class="cs_pagination cs_style_1"></div>
+    </div>
+    <div class="cs_height_200 cs_height_xl_150 cs_height_lg_110"></div>
+    <!-- End Brands Section -->
+    <!-- Start Footer Section -->
+
+    {% endblock body %}
+   

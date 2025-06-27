@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+  
+<!-- Mirrored from html.laralink.com/prohealth/home-v2.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 18 Feb 2025 05:02:29 GMT -->
+<head>
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Laralink">
+    <!-- Favicon Icon -->
+    <link rel="icon" href="../static/assets/img/favicon.png">
+    <!-- Site Title -->
+    <title>HealthMateAI: Smart Symptom Analysis</title>
+    <link rel="stylesheet" href="../static/assets/css/plugins/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/assets/css/plugins/fontawesome.min.css">
+    <link rel="stylesheet" href="../static/assets/css/plugins/animate.css">
+    <link rel="stylesheet" href="../static/assets/css/plugins/slick.css">
+    <link rel="stylesheet" href="../static/assets/css/plugins/odometer.css">
+    <link rel="stylesheet" href="../static/assets/css/plugins/lightgallery.min.css">
+    <link rel="stylesheet" href="../static/assets/css/plugins/jquery.timepicker.min.css">
+    <link rel="stylesheet" href="../static/assets/css/plugins/jquery-ui.css">
+    <link rel="stylesheet" href="../static/assets/css/plugins/select2.min.css">
+    <link rel="stylesheet" href="../static/assets/css/plugins/animated-headline.css">
+    <link rel="stylesheet" href="../static/assets/css/style.css">
+    <style>
+  .chat-float-btn {
+    position: fixed;
+    bottom: 40px;
+    right: 120px;
+    background-color: #0d6efd; /* Bootstrap primary blue */
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+  }
+
+  .chat-float-btn:hover {
+    background-color: #084298; /* Darker blue on hover */
+    text-decoration: none;
+  }
+</style>
+  </head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <script>
+                // Display the flash message using SweetAlert
+                Swal.fire({
+                    title: "{{ category.capitalize() }}",
+                    text: "{{ message }}",
+                    icon: "{{ 'success' if category == 'success' else 'error' }}",
+                    confirmButtonText: 'OK'
+                });
+            </script>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+    <!-- Start Preloader -->
+    <div class="cs_perloader">
+      <div class="cs_perloader_in">
+        <div class="cs_wave_first">
+          <svg enable-background="new 0 0 300.08 300.08" viewBox="0 0 300.08 300.08" xmlns="http://www.w3.org/2000/svg"><path d="m293.26 184.14h-82.877l-12.692-76.138c-.546-3.287-3.396-5.701-6.718-5.701-.034 0-.061 0-.089 0-3.369.027-6.199 2.523-6.677 5.845l-12.507 87.602-14.874-148.69c-.355-3.43-3.205-6.056-6.643-6.138-.048 0-.096 0-.143 0-3.39 0-6.274 2.489-6.752 5.852l-19.621 137.368h-9.405l-12.221-42.782c-.866-3.028-3.812-5.149-6.8-4.944-3.13.109-5.777 2.332-6.431 5.395l-8.941 42.332h-73.049c-3.771 0-6.82 3.049-6.82 6.82 0 3.778 3.049 6.82 6.82 6.82h78.566c3.219 0 6.002-2.251 6.67-5.408l4.406-20.856 6.09 21.313c.839 2.939 3.526 4.951 6.568 4.951h20.46c3.396 0 6.274-2.489 6.752-5.845l12.508-87.596 14.874 148.683c.355 3.437 3.205 6.056 6.643 6.138h.143c3.39 0 6.274-2.489 6.752-5.845l14.227-99.599 6.397 38.362c.546 3.287 3.396 5.702 6.725 5.702h88.66c3.771 0 6.82-3.049 6.82-6.82-.001-3.772-3.05-6.821-6.821-6.821z" /></svg>
+        </div>
+        <div class="cs_wave_second">
+          <svg enable-background="new 0 0 300.08 300.08" viewBox="0 0 300.08 300.08" xmlns="http://www.w3.org/2000/svg"><path d="m293.26 184.14h-82.877l-12.692-76.138c-.546-3.287-3.396-5.701-6.718-5.701-.034 0-.061 0-.089 0-3.369.027-6.199 2.523-6.677 5.845l-12.507 87.602-14.874-148.69c-.355-3.43-3.205-6.056-6.643-6.138-.048 0-.096 0-.143 0-3.39 0-6.274 2.489-6.752 5.852l-19.621 137.368h-9.405l-12.221-42.782c-.866-3.028-3.812-5.149-6.8-4.944-3.13.109-5.777 2.332-6.431 5.395l-8.941 42.332h-73.049c-3.771 0-6.82 3.049-6.82 6.82 0 3.778 3.049 6.82 6.82 6.82h78.566c3.219 0 6.002-2.251 6.67-5.408l4.406-20.856 6.09 21.313c.839 2.939 3.526 4.951 6.568 4.951h20.46c3.396 0 6.274-2.489 6.752-5.845l12.508-87.596 14.874 148.683c.355 3.437 3.205 6.056 6.643 6.138h.143c3.39 0 6.274-2.489 6.752-5.845l14.227-99.599 6.397 38.362c.546 3.287 3.396 5.702 6.725 5.702h88.66c3.771 0 6.82-3.049 6.82-6.82-.001-3.772-3.05-6.821-6.821-6.821z" /></svg>
+        </div>
+      </div>
+    </div>
+    <!-- End Preloader -->
+    <!-- Start Header Section -->
+    <header class="cs_site_header cs_style1 cs_sticky_header cs_white_color">
+      <div class="cs_main_header">
+        <div class="container">
+          <div class="cs_main_header_in">
+            <div class="cs_main_header_left">
+              <a class="cs_site_branding" href="/">
+                <img src="../static/assets/logo.png"  style="width:50px;height:50px;" alt="Logo">
+              <span style="font-size:25px;font-weight:900;">HealthMateAI</span>
+            
+              </a>
+              <nav class="cs_nav">
+                <ul class="cs_nav_list">
+                  <li>
+                    <a href="/">Home</a>
+              
+                 
+                  </li>
+                  <li><a href="/about">About</a></li>
+                  <li><a href="/predict">Predict</a></li>
+                  <li><a href="/bmi">HeartRate Monitor</a></li>
+                  <li><a href="/chat">Health Bot</a></li>
+                  <li><a href="/contact">Contact</a></li>
+                  {% if session['user_id'] %}
+           
+                 
+                  <li><a href="/logout">Sign Out</a></li>
+                  {% else %}
+                  <li><a href="/login">Sign In</a></li>
+                  {% endif %}
+            
+                </ul>
+              </nav>
+            </div>
+      
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {% block body %}{% endblock body %}
+
+    <a href="/chat" class="chat-float-btn" title="Chat with Health Bot">
+  <i class="fas fa-comments"></i>
+</a>
+
+
+
+
+    <footer class="cs_footer cs_style_2 cs_accent_bg cs_white_color">
+        <div class="cs_newsletter_1_wrap">
+          <div class="container">
+            <div class="cs_newsletter cs_style_1">
+              <div class="cs_newsletter_left">
+                <h2 class="cs_newsletter_title">Be Our <br>Subscribers</h2>
+                <p class="cs_newsletter_subtitle">To get the latest news about health <br> from our experts</p>
+              </div>
+              <div class="cs_newsletter_right">
+                <p>Your Email</p>
+                <form action="#" class="cs_newsletter_form">
+                  <input type="text" class="cs_form_field" placeholder="example@email.com">
+                  <button class="cs_btn cs_style_1">
+                    <span>Submit</span>
+                    <i>
+                      <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+                      <img src="../static/assets/img/icons/arrow_white.svg" alt="Icon">
+                    </i>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="cs_footer_in">
+            <div class="cs_footer_col">
+              <div class="cs_footer_item">
+                <div class="cs_text_widget">
+                  <img src="../static/assets/logo.png" style="width:50px;height:50px;" alt="Logo">
+                      <span style="font-size:25px;font-weight:900;">HealthMateAI</span>
+                  <p class="cs_medium">HealthMateAI: Smart Symptom Analysis</p>
+                </div>
+          
+              </div>
+            </div>
+        
+        
+     
+          </div>
+        </div>
+        <div class="cs_footer_bottom">
+          <div class="container">
+            <div class="cs_copyright">Copyright © 2025 HealthMateAI. All rights reserved.</div>
+          </div>
+        </div>
+      </footer>
+      <!-- End Footer Section -->
+      <span class="cs_scrollup"><i class="fa-solid fa-arrow-up"></i></span>
+  
+      <!-- Script -->
+      <script data-cfasync="false" src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../static/assets/js/plugins/jquery-3.6.0.min.js"></script>
+      <script src="../static/assets/js/plugins/wow.min.js"></script>
+      <script src="../static/assets/js/plugins/slick.min.js"></script>
+      <script src="../static/assets/js/plugins/odometer.js"></script>
+      <script src="../static/assets/js/plugins/isotope.pkg.min.js"></script>
+      <script src="../static/assets/js/plugins/lightgallery.min.js"></script>
+      <script src="../static/assets/js/plugins/jquery.timepicker.min.js"></script>
+      <script src="../static/assets/js/plugins/jquery-ui.js"></script>
+      <script src="../static/assets/js/plugins/select2.min.js"></script>
+      <script src="../static/assets/js/plugins/ripples.min.js"></script>
+      <script src="../static/assets/js/plugins/gsap.min.js"></script>
+      <script src="../static/assets/js/plugins/animated-headline.js"></script>
+      <script src="../static/assets/js/main.js"></script>
+    <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'913b64358d203a6f',t:'MTczOTg1NDE5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/0e3e6804b971/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"913b64358d203a6f","version":"2025.1.0","r":1,"serverTiming":{"name":{"cfExtPri":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"6f756f02820545e3be40ddc6eb6154c3","b":1}' crossorigin="anonymous"></script>
+  </body>
+  
+  <!-- Mirrored from html.laralink.com/prohealth/home-v2.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 18 Feb 2025 05:07:37 GMT -->
+  </html>
+  

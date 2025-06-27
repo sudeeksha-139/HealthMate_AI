@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Bot - {{ disease }} Details</title>
+</head>
+<body>
+    <h1>{{ disease }}</h1>
+    <p><strong>Information:</strong> {{ details.info }}</p>
+    {% if details.symptoms %}
+        <h2>Common Symptoms:</h2>
+        <ul>
+            {% for symptom in details.symptoms %}
+                <li>{{ symptom }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {% if details.see_doctor %}
+        <h2>When to See a Doctor:</h2>
+        <ul>
+            {% for reason in details.see_doctor %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <br>
+    <a href="/">Go Back to Selection</a>
+</body>
+</html>

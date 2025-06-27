@@ -1,0 +1,65 @@
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="alert alert-success" role="alert">
+      ✅ {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        .contact-form {
+            background: #fff;
+            margin-top: 50px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px 0px #0000001f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="contact-form">
+        <h2>Contact Us</h2>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="alert alert-success" role="alert">
+              {{ messages[0] }}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="post" action="/contact">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" class="form-control" name="name" id="name" placeholder="Enter your name" required value="{{ name }}">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email address:</label>
+                <input type="email" class="form-control" name="email" id="email" placeholder="Enter email" required value="{{ email }}">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Your Message:</label>
+                <textarea class="form-control" name="message" id="message" rows="5" placeholder="Enter your message" required>{{ message }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

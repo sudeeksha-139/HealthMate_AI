@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Health ChatBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+
+        body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #eef1f5;
+    padding: 20px;
+}
+
+.chat-container {
+    max-width: 700px;
+    margin: auto;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.chat-box {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    height: 350px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    margin-bottom: 15px;
+}
+
+.chat-message {
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.chat-message.bot {
+    color: #0b6623;
+}
+
+.chat-message.user {
+    color: #1e90ff;
+    text-align: right;
+}
+
+.input-form {
+    display: flex;
+    gap: 10px;
+}
+
+.input-form input {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.input-form button {
+    padding: 10px 15px;
+    font-size: 16px;
+}
+
+.button-list {
+    margin-top: 20px;
+}
+
+.button-list button {
+    margin: 5px 5px 0 0;
+    padding: 8px 12px;
+    background-color: #ddd;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.button-list button:hover {
+    background-color: #bbb;
+}
+
+.reset-btn {
+    margin-top: 15px;
+}
+
+    </style>
+</head>
+<body>
+<div class="chat-container">
+    <h2>💬 Health ChatBot</h2>
+    <div class="chat-box" id="chat-box">
+        {% for sender, msg in chat_history %}
+            <div class="chat-message {{ 'user' if sender == 'You' else 'bot' }}">
+                <strong>{{ sender }}:</strong> <span>{{ msg | safe }}</span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <form method="POST" class="input-form">
+        <input type="text" name="user_input" placeholder="Type your message..." required autofocus autocomplete="off">
+        <button type="submit">Send</button>
+    </form>
+
+    <div class="button-list">
+        <p><strong>Available diseases:</strong></p>
+        {% for d in disease_list %}
+            <button onclick="insertText('{{ d }}')">{{ d.title() }}</button>
+        {% endfor %}
+    </div>
+
+    <div class="reset-btn">
+        <a href="/reset">🔄 Reset Conversation</a>
+    </div>
+</div>
+
+<script>
+    function insertText(text) {
+        document.querySelector("input[name='user_input']").value = text;
+    }
+
+    // Auto scroll
+    var chatBox = document.getElementById("chat-box");
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>
+</body>
+</html>
