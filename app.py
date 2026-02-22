@@ -15,6 +15,28 @@ import time
 import google.generativeai as genai
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
+import re
+
+def is_strong_password(password):
+    """
+    Password rules:
+    - At least 8 characters
+    - At least one uppercase letter
+    - At least one lowercase letter
+    - At least one digit
+    - At least one special character
+    """
+    if len(password) < 8:
+        return False
+    if not re.search(r"[A-Z]", password):
+        return False
+    if not re.search(r"[a-z]", password):
+        return False
+    if not re.search(r"[0-9]", password):
+        return False
+    if not re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
+        return False
+    return True
 
 
 
@@ -197,13 +219,18 @@ class User(db.Model):
 
     def __repr__(self):
         return f"User('{self.fullname}', '{self.email}', '{self.organization_name}')"
+    
+    
 
 # Create tables if they don't exist
 with app.app_context():
     db.create_all()
 
 # Load the trained SVC model
-svc_model = pickle.load(open('svc_model.pkl', 'rb'))
+# Load the new Naive Bayes model
+model = pickle.load(open("disease_model.pkl", "rb"))
+label_encoder = pickle.load(open("label_encoder.pkl", "rb"))
+
 
 # Load datasets
 
@@ -432,18 +459,24 @@ disease_info = {
 
 
 def predict_disease(symptom_list):
-    """Predict the disease based on symptoms."""
+    """Predict the disease using the new Naive Bayes model."""
     input_vector = np.zeros(len(symptoms_dict))
-    
+
+    # Create input vector
     for symptom in symptom_list:
         if symptom in symptoms_dict:
             input_vector[symptoms_dict[symptom]] = 1
-    
+
     input_vector = input_vector.reshape(1, -1)
-    prediction = svc_model.predict(input_vector)[0]
-    disease_name = diseases_list.get(prediction, "Unknown Disease")
-    
-    return disease_name
+
+    # NEW MODEL
+    prediction = model.predict(input_vector)[0]
+
+    # DECODE USING LABEL ENCODER
+    predicted_disease = label_encoder.inverse_transform([prediction])[0]
+
+    return predicted_disease
+
 
 
 def get_details(disease):
@@ -572,14 +605,21 @@ def test():
 
 
 
-
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
         fullname = request.form['fullname']
         email = request.form['email']
         password = request.form['password']
-   
+
+        # STEP 2: STRONG PASSWORD VALIDATION
+        if not is_strong_password(password):
+            flash(
+                'Password must be at least 8 characters long and include '
+                'uppercase, lowercase, number, and special character.',
+                'danger'
+            )
+            return redirect(url_for('register'))
 
         # Check if user already exists
         existing_user = User.query.filter_by(email=email).first()
@@ -590,8 +630,12 @@ def register():
         # Hash the password before storing
         hashed_password = generate_password_hash(password, method='pbkdf2:sha256')
 
-        # Create new user and add to the database
-        new_user = User(fullname=fullname, email=email, password=hashed_password)
+        # Create new user
+        new_user = User(
+            fullname=fullname,
+            email=email,
+            password=hashed_password
+        )
         db.session.add(new_user)
         db.session.commit()
 
@@ -599,6 +643,7 @@ def register():
         return redirect(url_for('login'))
 
     return render_template('login.html')
+
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
